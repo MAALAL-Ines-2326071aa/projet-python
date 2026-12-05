@@ -1,6 +1,6 @@
 import pandas as pd
 from Document import DocumentGenerator
-from Corpus import Corpus
+from Corpus import Corpus, supprimer_balises
 
 df = pd.read_csv("docs.tsv", sep="\t")
 
@@ -42,6 +42,18 @@ else:
 
 # 3.4 : sauvegarde
 corpus.save("corpus.csv")
+
+# TD6 1.1 : recherche d'un mot-clé
+print(corpus.search("piracy"))
+
+# TD6 1.2 : concordancier
+print(corpus.concorde("piracy", 20))
+
+# TD6 2.1 : test de supprimer_balises sur un texte avec un lien
+print(supprimer_balises('Voir <a href="https://exemple.com" rel="nofollow">ce site</a> pour <i>plus</i>'))
+
+# TD6 partie 2 : statistiques
+corpus.stats(10)
 
 # TD5 4.1 : test du Singleton
 corpus2 = Corpus("Autre corpus")
