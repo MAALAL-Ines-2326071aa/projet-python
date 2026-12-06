@@ -1,6 +1,7 @@
 import pandas as pd
 from Document import DocumentGenerator
 from Corpus import Corpus, supprimer_balises
+from SearchEngine import SearchEngine
 
 df = pd.read_csv("docs.tsv", sep="\t")
 
@@ -59,3 +60,12 @@ corpus.stats(10)
 corpus2 = Corpus("Autre corpus")
 print(corpus is corpus2)
 print(repr(corpus2))
+# TD7 : moteur de recherche
+moteur = SearchEngine(corpus)
+print("\nMoteur de recherche")
+mots_cles = input("Entrez les mots-cles : ")
+try:
+    n = int(input("Nombre de resultats : "))
+    print(moteur.search(mots_cles, n).to_string(index=False))
+except ValueError:
+    print("Le nombre de resultats doit etre un entier.")

@@ -1,7 +1,7 @@
-# Projet Python - V1
+# Projet Python - V2
 
 Projet de programmation Python en M1 Informatique a Lyon 2.
-Cette version regroupe les TD3, TD4 et TD5.
+Cette version regroupe les TD3 a TD7.
 
 Binome : Ines Maalal - Sarah Ghouar
 
@@ -53,4 +53,16 @@ Le nombre de commentaires est actuellement fixe a 0 dans main.py.
 
 Le Singleton et la Factory reprennent les exemples du cours.
 
-Aide utilisee : ChatGPT pour la relecture et la documentation du projet. Claude a ete utilise pendant les TD4 et TD5 pour expliquer certaines fonctions vues en cours et expliquer des erreurs.
+Une assistance par IA a ete utilisee pour le developpement du TD7, les tests, la documentation et les explications des TD4 et TD5.
+
+## TD6 et TD7
+
+- TD6 : Ines (recherche, concordancier, nettoyage et statistiques).
+- TD7 : Sarah (moteur de recherche).
+- Construction du vocabulaire et des matrices TF et TF-IDF.
+- Recherche par mots-cles et classement des documents.
+- Tests et validation du moteur de recherche.
+
+## Tests
+
+python -m unittest test_search_engine
