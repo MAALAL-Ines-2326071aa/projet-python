@@ -2,3 +2,6 @@ pandas
 xmltodict
 numpy
 scipy
+tqdm
+ipywidgets>=8,<9
+jupyterlab>=4,<5

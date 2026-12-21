@@ -1,7 +1,7 @@
-# Projet Python - V2
+# Projet Python - V3(en cours)
 
 Projet de programmation Python en M1 Informatique a Lyon 2.
-Cette version regroupe les TD3 a TD7.
+Cette version regroupe les TD3 a TD8 (V3 en cours).
 
 Binome : Ines Maalal - Sarah Ghouar
 
@@ -53,7 +53,7 @@ Le nombre de commentaires est actuellement fixe a 0 dans main.py.
 
 Le Singleton et la Factory reprennent les exemples du cours.
 
-Une assistance par IA a ete utilisee pour le developpement du TD7, les tests, la documentation et les explications des TD4 et TD5.
+Une assistance legere  par IA a ete utilisee pour le developpement du TD7, les tests, la documentation et les explications des TD4 et TD5.
 
 ## TD6 et TD7
 
@@ -66,3 +66,36 @@ Une assistance par IA a ete utilisee pour le developpement du TD7, les tests, la
 ## Tests
 
 python -m unittest test_search_engine
+
+
+## TD8 - Interface Jupyter
+
+- TD8.ipynb : chargement des discours US, recherche et interface.
+- discours_US.csv : donnees du TD8 (separateur tabulation).
+- docs.tsv : corpus Piracy, utilisable avec la meme interface.
+- Le moteur TF-IDF affiche maintenant sa progression avec tqdm.
+- Le comptage des occurrences et la concatenation du corpus ont ete optimises pour les discours longs.
+
+Dans le dossier du projet :
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+Ouvrir TD8.ipynb. Redemarrer le noyau puis executer toutes les cellules.
+Le notebook utilise par defaut les discours US. Pour utiliser le corpus
+Piracy, changer la variable jeu de donnees : `jeu = "piracy"` dans la
+premiere cellule de code, puis redemarrer le noyau et tout executer.
+Le redemarrage est necessaire car Corpus est un Singleton.
+
+Saisir une requete, choisir le nombre de resultats et eventuellement un
+auteur, puis cliquer sur Rechercher.
+
+
+### Verification
+
+Le test unitaire du TD7 reste valide. Les cellules du TD8 et le bouton de
+recherche ont ete testes avec les deux corpus : 32 942 phrases pour les
+discours US et 100 articles pour Piracy. Le rendu graphique dans le
+navigateur reste a verifier sur le poste de travail avec Python 3.10.

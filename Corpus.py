@@ -51,6 +51,7 @@ class Corpus:
             self.naut += 1
         self.authors[doc.auteur].add(id_doc, doc)
         self.ndoc += 1
+        self.texte_complet = ""
 
     # Affiche les n premiers documents triés par titre
     def afficher_tri_titre(self, n):
@@ -91,8 +92,7 @@ class Corpus:
     def search(self, mot):
         # on construit la grande chaîne une seule fois, au premier appel
         if self.texte_complet == "":
-            for doc in self.id2doc.values():
-                self.texte_complet = self.texte_complet + str(doc.texte) + " "
+            self.texte_complet = " ".join(str(doc.texte) for doc in self.id2doc.values())
         passages = re.findall(r".{0,30}" + mot + r".{0,30}", self.texte_complet)
         return passages
 
@@ -100,8 +100,7 @@ class Corpus:
     def concorde(self, mot, taille):
         # même construction que dans search
         if self.texte_complet == "":
-            for doc in self.id2doc.values():
-                self.texte_complet = self.texte_complet + str(doc.texte) + " "
+            self.texte_complet = " ".join(str(doc.texte) for doc in self.id2doc.values())
         passages = re.findall(r".{0," + str(taille) + "}" + mot + r".{0," + str(taille) + "}", self.texte_complet)
         gauches, motifs, droites = [], [], []
         for passage in passages:

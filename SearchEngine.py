@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from scipy.sparse import csr_matrix
+from tqdm.auto import tqdm
 from Corpus import nettoyer_texte
 
 
@@ -23,7 +24,7 @@ class SearchEngine:
     # 1.2 : matrice TF
     def construire_TF(self):
         lignes, colonnes, valeurs = [], [], []
-        for i, doc in enumerate(self.docs):
+        for i, doc in enumerate(tqdm(self.docs, desc="Construction TF")):
             for mot in nettoyer_texte(str(doc.texte)).split():
                 lignes.append(i)
                 colonnes.append(self.vocab[mot]["id"])
@@ -33,11 +34,12 @@ class SearchEngine:
 
     # 1.3 : occurrences et nombre de documents
     def calculer_occurrences(self):
+        occurrences = np.asarray(self.mat_TF.sum(axis=0)).ravel()
+        documents = self.mat_TF.getnnz(axis=0)
         for mot in self.vocab:
             j = self.vocab[mot]["id"]
-            colonne = self.mat_TF[:, j]
-            self.vocab[mot]["occurrences"] = int(colonne.sum())
-            self.vocab[mot]["documents"] = colonne.count_nonzero()
+            self.vocab[mot]["occurrences"] = int(occurrences[j])
+            self.vocab[mot]["documents"] = int(documents[j])
 
     # 1.4 : matrice TF-IDF
     def construire_TFIDF(self):
